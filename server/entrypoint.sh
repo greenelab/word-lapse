@@ -119,6 +119,15 @@ if [ "${USE_HTTPS:-1}" = "1" ]; then
             # most of the time this is a no-op, since it won't renew if it's not near expiring
             certbot renew
         fi
+
+        # set up cron'd cert renewal
+        if [ ${CRON_RENEW_CERT:-1} -eq 1 ]; then
+            # overwrite crontab with this command to renew the cert
+            # this will run at 10am on the 15th day of each month
+            echo '0 10 15 * * { date ; certbot renew ; } >> /var/certbot.log' | crontab -
+            # background the cron daemon
+            nohup cron > /var/cron.out 2>&1 &
+        fi
     fi
 
     # finally, run the server (with HTTPS)
