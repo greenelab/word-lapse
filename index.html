@@ -1,1 +1,254 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><base href="./"/><title>Word Lapse</title><meta name="title" content="Word Lapse"/><meta name="description" content="Explore how a word changes over time"/><meta property="og:type" content="website"/><meta property="og:title" content="Word Lapse"/><meta property="og:description" content="Explore how a word changes over time"/><meta property="twitter:card" content="summary"/><meta property="twitter:title" content="Word Lapse"/><meta property="twitter:description" content="Explore how a word changes over time"/><link rel="icon" type="image/png" sizes="512x512" href="favicon.png"/><meta property="og:image" content="https://greenelab.github.io/word-lapse/share-thumbnail.jpg"/><meta property="twitter:image" content="https://greenelab.github.io/word-lapse/share-thumbnail.jpg"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap&text=WORD%20LAPSE" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;600&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&display=swap&text=🞶" rel="stylesheet"/><script defer="defer" src="./static/js/main.b8ce5f60.js"></script><link href="./static/css/main.66bb2a8a.css" rel="stylesheet"></head><body><noscript>JavaScript is required to run this app.</noscript><div id="root"></div></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Word Lapse</title>
+    <meta name="description" content="The public instance of Word Lapse has been retired. The source code is still available on GitHub." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Word Lapse" />
+    <meta property="og:description" content="The public instance of Word Lapse has been retired. The source code is still available on GitHub." />
+    <meta property="og:image" content="https://greenelab.github.io/word-lapse/share-thumbnail.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap&text=WORD%20LAPSE" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 20px;
+        background: #f3f4f6;
+        color: #374151;
+        font-family: Quicksand, sans-serif;
+        font-size: 1.2rem;
+        font-weight: 500;
+        line-height: 1.6;
+        text-align: center;
+      }
+      .title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+      }
+      .title svg {
+        width: 200px;
+        max-width: 100%;
+        overflow: visible;
+      }
+      .title text {
+        fill: #fff;
+        stroke: #000;
+        stroke-width: 0.02em;
+        text-anchor: middle;
+        dominant-baseline: middle;
+        font-family: Righteous, sans-serif;
+        font-size: 25px;
+        font-weight: 400;
+      }
+      main {
+        width: 100%;
+        max-width: 680px;
+        padding: 48px;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
+      }
+      h2 {
+        margin: 0 0 20px;
+        color: #000;
+        font-size: 1.6rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      p {
+        margin: 20px 0 0;
+      }
+      a {
+        color: #7d3da9;
+        font-weight: 600;
+        text-underline-offset: 3px;
+        overflow-wrap: anywhere;
+      }
+      a:hover {
+        color: #000;
+      }
+      a:focus-visible {
+        outline: 2px solid #7d3da9;
+        outline-offset: 3px;
+      }
+      @media (max-width: 600px) {
+        body {
+          font-size: 1.05rem;
+        }
+        main {
+          padding: 32px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 class="title" aria-label="Word Lapse">
+        <svg viewBox="-45 -12.5 90 25" aria-hidden="true">
+          <filter id="shadow-0" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.18" dy="0.18" flood-color="#e91e63" x="-100%" y="-100%" width="300%" height="300%" result="s1" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.36" dy="0.36" flood-color="#e91e63" x="-100%" y="-100%" width="300%" height="300%" result="s2" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.54" dy="0.54" flood-color="#e91e63" x="-100%" y="-100%" width="300%" height="300%" result="s3" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.72" dy="0.72" flood-color="#e91e63" x="-100%" y="-100%" width="300%" height="300%" result="s4" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.90" dy="0.90" flood-color="#e91e63" x="-100%" y="-100%" width="300%" height="300%" result="s5" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.08" dy="1.08" flood-color="#e91e63" x="-100%" y="-100%" width="300%" height="300%" result="s6" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.26" dy="1.26" flood-color="#e91e63" x="-100%" y="-100%" width="300%" height="300%" result="s7" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.44" dy="1.44" flood-color="#e91e63" x="-100%" y="-100%" width="300%" height="300%" result="s8" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.62" dy="1.62" flood-color="#e91e63" x="-100%" y="-100%" width="300%" height="300%" result="s9" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.80" dy="1.80" flood-color="#e91e63" x="-100%" y="-100%" width="300%" height="300%" result="s10" />
+            <feMerge><feMergeNode in="s10" /><feMergeNode in="s9" /><feMergeNode in="s8" /><feMergeNode in="s7" /><feMergeNode in="s6" /><feMergeNode in="s5" /><feMergeNode in="s4" /><feMergeNode in="s3" /><feMergeNode in="s2" /><feMergeNode in="s1" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <text x="-29" y="1" filter="url(#shadow-0)">W</text>
+          <filter id="shadow-1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.18" dy="0.18" flood-color="#e82d88" x="-100%" y="-100%" width="300%" height="300%" result="s1" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.36" dy="0.36" flood-color="#e82d88" x="-100%" y="-100%" width="300%" height="300%" result="s2" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.54" dy="0.54" flood-color="#e82d88" x="-100%" y="-100%" width="300%" height="300%" result="s3" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.72" dy="0.72" flood-color="#e82d88" x="-100%" y="-100%" width="300%" height="300%" result="s4" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.90" dy="0.90" flood-color="#e82d88" x="-100%" y="-100%" width="300%" height="300%" result="s5" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.08" dy="1.08" flood-color="#e82d88" x="-100%" y="-100%" width="300%" height="300%" result="s6" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.26" dy="1.26" flood-color="#e82d88" x="-100%" y="-100%" width="300%" height="300%" result="s7" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.44" dy="1.44" flood-color="#e82d88" x="-100%" y="-100%" width="300%" height="300%" result="s8" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.62" dy="1.62" flood-color="#e82d88" x="-100%" y="-100%" width="300%" height="300%" result="s9" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.80" dy="1.80" flood-color="#e82d88" x="-100%" y="-100%" width="300%" height="300%" result="s10" />
+            <feMerge><feMergeNode in="s10" /><feMergeNode in="s9" /><feMergeNode in="s8" /><feMergeNode in="s7" /><feMergeNode in="s6" /><feMergeNode in="s5" /><feMergeNode in="s4" /><feMergeNode in="s3" /><feMergeNode in="s2" /><feMergeNode in="s1" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <text x="-7" y="1" filter="url(#shadow-1)">O</text>
+          <filter id="shadow-2" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.18" dy="0.18" flood-color="#de44ab" x="-100%" y="-100%" width="300%" height="300%" result="s1" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.36" dy="0.36" flood-color="#de44ab" x="-100%" y="-100%" width="300%" height="300%" result="s2" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.54" dy="0.54" flood-color="#de44ab" x="-100%" y="-100%" width="300%" height="300%" result="s3" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.72" dy="0.72" flood-color="#de44ab" x="-100%" y="-100%" width="300%" height="300%" result="s4" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.90" dy="0.90" flood-color="#de44ab" x="-100%" y="-100%" width="300%" height="300%" result="s5" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.08" dy="1.08" flood-color="#de44ab" x="-100%" y="-100%" width="300%" height="300%" result="s6" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.26" dy="1.26" flood-color="#de44ab" x="-100%" y="-100%" width="300%" height="300%" result="s7" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.44" dy="1.44" flood-color="#de44ab" x="-100%" y="-100%" width="300%" height="300%" result="s8" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.62" dy="1.62" flood-color="#de44ab" x="-100%" y="-100%" width="300%" height="300%" result="s9" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.80" dy="1.80" flood-color="#de44ab" x="-100%" y="-100%" width="300%" height="300%" result="s10" />
+            <feMerge><feMergeNode in="s10" /><feMergeNode in="s9" /><feMergeNode in="s8" /><feMergeNode in="s7" /><feMergeNode in="s6" /><feMergeNode in="s5" /><feMergeNode in="s4" /><feMergeNode in="s3" /><feMergeNode in="s2" /><feMergeNode in="s1" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <text x="13" y="1" filter="url(#shadow-2)">R</text>
+          <filter id="shadow-3" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.18" dy="0.18" flood-color="#cd5bc9" x="-100%" y="-100%" width="300%" height="300%" result="s1" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.36" dy="0.36" flood-color="#cd5bc9" x="-100%" y="-100%" width="300%" height="300%" result="s2" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.54" dy="0.54" flood-color="#cd5bc9" x="-100%" y="-100%" width="300%" height="300%" result="s3" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.72" dy="0.72" flood-color="#cd5bc9" x="-100%" y="-100%" width="300%" height="300%" result="s4" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.90" dy="0.90" flood-color="#cd5bc9" x="-100%" y="-100%" width="300%" height="300%" result="s5" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.08" dy="1.08" flood-color="#cd5bc9" x="-100%" y="-100%" width="300%" height="300%" result="s6" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.26" dy="1.26" flood-color="#cd5bc9" x="-100%" y="-100%" width="300%" height="300%" result="s7" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.44" dy="1.44" flood-color="#cd5bc9" x="-100%" y="-100%" width="300%" height="300%" result="s8" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.62" dy="1.62" flood-color="#cd5bc9" x="-100%" y="-100%" width="300%" height="300%" result="s9" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.80" dy="1.80" flood-color="#cd5bc9" x="-100%" y="-100%" width="300%" height="300%" result="s10" />
+            <feMerge><feMergeNode in="s10" /><feMergeNode in="s9" /><feMergeNode in="s8" /><feMergeNode in="s7" /><feMergeNode in="s6" /><feMergeNode in="s5" /><feMergeNode in="s4" /><feMergeNode in="s3" /><feMergeNode in="s2" /><feMergeNode in="s1" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <text x="31" y="1" filter="url(#shadow-3)">D</text>
+        </svg>
+        <svg viewBox="-45 -12.5 90 25" aria-hidden="true">
+          <filter id="shadow-4" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.18" dy="0.18" flood-color="#b470e1" x="-100%" y="-100%" width="300%" height="300%" result="s1" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.36" dy="0.36" flood-color="#b470e1" x="-100%" y="-100%" width="300%" height="300%" result="s2" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.54" dy="0.54" flood-color="#b470e1" x="-100%" y="-100%" width="300%" height="300%" result="s3" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.72" dy="0.72" flood-color="#b470e1" x="-100%" y="-100%" width="300%" height="300%" result="s4" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.90" dy="0.90" flood-color="#b470e1" x="-100%" y="-100%" width="300%" height="300%" result="s5" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.08" dy="1.08" flood-color="#b470e1" x="-100%" y="-100%" width="300%" height="300%" result="s6" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.26" dy="1.26" flood-color="#b470e1" x="-100%" y="-100%" width="300%" height="300%" result="s7" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.44" dy="1.44" flood-color="#b470e1" x="-100%" y="-100%" width="300%" height="300%" result="s8" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.62" dy="1.62" flood-color="#b470e1" x="-100%" y="-100%" width="300%" height="300%" result="s9" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.80" dy="1.80" flood-color="#b470e1" x="-100%" y="-100%" width="300%" height="300%" result="s10" />
+            <feMerge><feMergeNode in="s10" /><feMergeNode in="s9" /><feMergeNode in="s8" /><feMergeNode in="s7" /><feMergeNode in="s6" /><feMergeNode in="s5" /><feMergeNode in="s4" /><feMergeNode in="s3" /><feMergeNode in="s2" /><feMergeNode in="s1" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <text x="-36" y="1" filter="url(#shadow-4)">L</text>
+          <filter id="shadow-5" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.18" dy="0.18" flood-color="#9682f1" x="-100%" y="-100%" width="300%" height="300%" result="s1" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.36" dy="0.36" flood-color="#9682f1" x="-100%" y="-100%" width="300%" height="300%" result="s2" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.54" dy="0.54" flood-color="#9682f1" x="-100%" y="-100%" width="300%" height="300%" result="s3" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.72" dy="0.72" flood-color="#9682f1" x="-100%" y="-100%" width="300%" height="300%" result="s4" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.90" dy="0.90" flood-color="#9682f1" x="-100%" y="-100%" width="300%" height="300%" result="s5" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.08" dy="1.08" flood-color="#9682f1" x="-100%" y="-100%" width="300%" height="300%" result="s6" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.26" dy="1.26" flood-color="#9682f1" x="-100%" y="-100%" width="300%" height="300%" result="s7" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.44" dy="1.44" flood-color="#9682f1" x="-100%" y="-100%" width="300%" height="300%" result="s8" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.62" dy="1.62" flood-color="#9682f1" x="-100%" y="-100%" width="300%" height="300%" result="s9" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.80" dy="1.80" flood-color="#9682f1" x="-100%" y="-100%" width="300%" height="300%" result="s10" />
+            <feMerge><feMergeNode in="s10" /><feMergeNode in="s9" /><feMergeNode in="s8" /><feMergeNode in="s7" /><feMergeNode in="s6" /><feMergeNode in="s5" /><feMergeNode in="s4" /><feMergeNode in="s3" /><feMergeNode in="s2" /><feMergeNode in="s1" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <text x="-18" y="1" filter="url(#shadow-5)">A</text>
+          <filter id="shadow-6" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.18" dy="0.18" flood-color="#7291f9" x="-100%" y="-100%" width="300%" height="300%" result="s1" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.36" dy="0.36" flood-color="#7291f9" x="-100%" y="-100%" width="300%" height="300%" result="s2" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.54" dy="0.54" flood-color="#7291f9" x="-100%" y="-100%" width="300%" height="300%" result="s3" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.72" dy="0.72" flood-color="#7291f9" x="-100%" y="-100%" width="300%" height="300%" result="s4" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.90" dy="0.90" flood-color="#7291f9" x="-100%" y="-100%" width="300%" height="300%" result="s5" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.08" dy="1.08" flood-color="#7291f9" x="-100%" y="-100%" width="300%" height="300%" result="s6" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.26" dy="1.26" flood-color="#7291f9" x="-100%" y="-100%" width="300%" height="300%" result="s7" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.44" dy="1.44" flood-color="#7291f9" x="-100%" y="-100%" width="300%" height="300%" result="s8" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.62" dy="1.62" flood-color="#7291f9" x="-100%" y="-100%" width="300%" height="300%" result="s9" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.80" dy="1.80" flood-color="#7291f9" x="-100%" y="-100%" width="300%" height="300%" result="s10" />
+            <feMerge><feMergeNode in="s10" /><feMergeNode in="s9" /><feMergeNode in="s8" /><feMergeNode in="s7" /><feMergeNode in="s6" /><feMergeNode in="s5" /><feMergeNode in="s4" /><feMergeNode in="s3" /><feMergeNode in="s2" /><feMergeNode in="s1" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <text x="0" y="1" filter="url(#shadow-6)">P</text>
+          <filter id="shadow-7" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.18" dy="0.18" flood-color="#499efa" x="-100%" y="-100%" width="300%" height="300%" result="s1" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.36" dy="0.36" flood-color="#499efa" x="-100%" y="-100%" width="300%" height="300%" result="s2" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.54" dy="0.54" flood-color="#499efa" x="-100%" y="-100%" width="300%" height="300%" result="s3" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.72" dy="0.72" flood-color="#499efa" x="-100%" y="-100%" width="300%" height="300%" result="s4" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.90" dy="0.90" flood-color="#499efa" x="-100%" y="-100%" width="300%" height="300%" result="s5" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.08" dy="1.08" flood-color="#499efa" x="-100%" y="-100%" width="300%" height="300%" result="s6" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.26" dy="1.26" flood-color="#499efa" x="-100%" y="-100%" width="300%" height="300%" result="s7" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.44" dy="1.44" flood-color="#499efa" x="-100%" y="-100%" width="300%" height="300%" result="s8" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.62" dy="1.62" flood-color="#499efa" x="-100%" y="-100%" width="300%" height="300%" result="s9" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.80" dy="1.80" flood-color="#499efa" x="-100%" y="-100%" width="300%" height="300%" result="s10" />
+            <feMerge><feMergeNode in="s10" /><feMergeNode in="s9" /><feMergeNode in="s8" /><feMergeNode in="s7" /><feMergeNode in="s6" /><feMergeNode in="s5" /><feMergeNode in="s4" /><feMergeNode in="s3" /><feMergeNode in="s2" /><feMergeNode in="s1" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <text x="19" y="1" filter="url(#shadow-7)">S</text>
+          <filter id="shadow-8" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.18" dy="0.18" flood-color="#03a9f4" x="-100%" y="-100%" width="300%" height="300%" result="s1" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.36" dy="0.36" flood-color="#03a9f4" x="-100%" y="-100%" width="300%" height="300%" result="s2" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.54" dy="0.54" flood-color="#03a9f4" x="-100%" y="-100%" width="300%" height="300%" result="s3" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.72" dy="0.72" flood-color="#03a9f4" x="-100%" y="-100%" width="300%" height="300%" result="s4" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.90" dy="0.90" flood-color="#03a9f4" x="-100%" y="-100%" width="300%" height="300%" result="s5" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.08" dy="1.08" flood-color="#03a9f4" x="-100%" y="-100%" width="300%" height="300%" result="s6" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.26" dy="1.26" flood-color="#03a9f4" x="-100%" y="-100%" width="300%" height="300%" result="s7" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.44" dy="1.44" flood-color="#03a9f4" x="-100%" y="-100%" width="300%" height="300%" result="s8" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.62" dy="1.62" flood-color="#03a9f4" x="-100%" y="-100%" width="300%" height="300%" result="s9" />
+            <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-1.80" dy="1.80" flood-color="#03a9f4" x="-100%" y="-100%" width="300%" height="300%" result="s10" />
+            <feMerge><feMergeNode in="s10" /><feMergeNode in="s9" /><feMergeNode in="s8" /><feMergeNode in="s7" /><feMergeNode in="s6" /><feMergeNode in="s5" /><feMergeNode in="s4" /><feMergeNode in="s3" /><feMergeNode in="s2" /><feMergeNode in="s1" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <text x="36" y="1" filter="url(#shadow-8)">E</text>
+        </svg>
+      </h1>
+    </header>
+    <main>
+      <h2>Thanks for your interest in Word Lapse!</h2>
+      <p>
+        As of December 16th, 2026, we have retired the public instance of this
+        application.
+      </p>
+      <p>
+        The source code is still available at
+        <a href="https://github.com/greenelab/word-lapse">github.com/greenelab/word-lapse</a>.
+      </p>
+      <p>
+        If you have other questions, feel free to reach out on GitHub to
+        <a href="https://github.com/danich1">@danich1</a> (original author) or
+        <a href="https://github.com/falquaddoomi">@falquaddoomi</a> (maintainer).
+      </p>
+    </main>
+  </body>
+</html>
