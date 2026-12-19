@@ -1,107 +1,26 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Word Lapse</title>
-    <meta name="description" content="The public instance of Word Lapse has been retired. The source code is still available on GitHub." />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Word Lapse" />
-    <meta property="og:description" content="The public instance of Word Lapse has been retired. The source code is still available on GitHub." />
-    <meta property="og:image" content="https://greenelab.github.io/word-lapse/share-thumbnail.jpg" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap&text=WORD%20LAPSE" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600&display=swap" rel="stylesheet" />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 40px;
-        min-height: 100vh;
-        margin: 0;
-        padding: 40px 20px;
-        background: #f3f4f6;
-        color: #374151;
-        font-family: Quicksand, sans-serif;
-        font-size: 1.2rem;
-        font-weight: 500;
-        line-height: 1.6;
-        text-align: center;
-      }
-      .title {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        margin: 0;
-      }
-      .title svg {
-        width: 200px;
-        max-width: 100%;
-        overflow: visible;
-      }
-      .title text {
-        fill: #fff;
-        stroke: #000;
-        stroke-width: 0.02em;
-        text-anchor: middle;
-        dominant-baseline: middle;
-        font-family: Righteous, sans-serif;
-        font-size: 25px;
-        font-weight: 400;
-      }
-      main {
-        width: 100%;
-        max-width: 680px;
-        padding: 48px;
-        border-radius: 16px;
-        background: #fff;
-        box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
-      }
-      h2 {
-        margin: 0 0 20px;
-        color: #000;
-        font-size: 1.6rem;
-        font-weight: 600;
-        line-height: 1.3;
-      }
-      p {
-        margin: 20px 0 0;
-      }
-      a {
-        color: #7d3da9;
-        font-weight: 600;
-        text-underline-offset: 3px;
-        overflow-wrap: anywhere;
-      }
-      a:hover {
-        color: #000;
-      }
-      a:focus-visible {
-        outline: 2px solid #7d3da9;
-        outline-offset: 3px;
-      }
-      @media (max-width: 600px) {
-        body {
-          font-size: 1.05rem;
-        }
-        main {
-          padding: 32px 24px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <h1 class="title" aria-label="Word Lapse">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Word Lapse · Interactive archive</title>
+  <meta name="description" content="Replay the word “pandemic” in biomedical articles from 2000 to 2021. Inspect the original study, yearly associations and changes in usage.">
+  <meta property="og:title" content="Word Lapse">
+  <meta property="og:description" content="An interactive archive of how words changed in biomedical research.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://greenelab.github.io/word-lapse/share-thumbnail.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="archive.css">
+  <script defer src="assets/pandemic.js"></script>
+  <script defer src="replay.js"></script>
+</head>
+<body>
+  <a class="skip" href="#example">Skip to the example</a>
+  <header class="wrap">
+    <h1 class="title" aria-label="Word Lapse">
         <svg viewBox="-45 -12.5 90 25" aria-hidden="true">
           <filter id="shadow-0" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
             <feDropShadow in="SourceGraphic" stdDeviation="0" dx="-0.18" dy="0.18" flood-color="#e91e63" x="-100%" y="-100%" width="300%" height="300%" result="s1" />
@@ -233,22 +152,159 @@
           <text x="36" y="1" filter="url(#shadow-8)">E</text>
         </svg>
       </h1>
-    </header>
-    <main>
-      <h2>Thanks for your interest in Word Lapse!</h2>
-      <p>
-        As of December 16th, 2026, we have retired the public instance of this
-        application.
+    <nav aria-label="Resources">
+      <a href="https://doi.org/10.1186/s13040-023-00332-2">Read the paper</a>
+      <a href="https://github.com/greenelab/word-lapse">Source code</a>
+      <a href="#setup">Run it locally</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="question">
+      <p class="kicker">Greene Lab &nbsp; / &nbsp; Software archive</p>
+      <h2 id="question">How did the word <em>pandemic</em> change?</h2>
+      <p>Word Lapse tracked how often researchers used a term and which words appeared in similar contexts each year. This replay follows one word through 22 years of biomedical articles.</p>
+      <p class="retired">The public search closed on December 16, 2026. This saved example runs entirely in your browser.</p>
+    </section>
+
+    <section id="example" aria-label="Saved search for pandemic" hidden>
+      <div class="controls">
+        <div class="query">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <strong>pandemic</strong><span>PMC Full Text</span>
+        </div>
+        <button type="button" id="play">Play example</button>
+        <div class="scrub">
+          <button type="button" id="prev" aria-label="Previous year">‹</button>
+          <label for="year">Year <strong id="selected">2020</strong></label>
+          <input type="range" id="year" min="2000" max="2021" value="2020" step="1">
+          <button type="button" id="next" aria-label="Next year">›</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="card timeline">
+          <h3>Word trajectory</h3>
+          <p class="note">Each year shows the five closest terms. Select a year to compare.</p>
+          <div id="path" role="group" aria-label="Top five associations by year"></div>
+        </section>
+        <div class="right">
+          <section class="card frequency">
+            <h3>How often did “pandemic” appear?</h3>
+            <p class="note">Relative frequency in the original chart</p>
+            <svg id="chart" viewBox="0 0 480 196" role="img" aria-labelledby="freqTitle freqDesc">
+              <title id="freqTitle">Frequency of pandemic from 2000 to 2021</title>
+              <desc id="freqDesc">A modest rise around 2009 to 2011, a sharp jump from 2019 to 2020 and the highest point in 2021. The chart shows relative heights, not counts.</desc>
+              <defs>
+                <linearGradient id="era"><stop stop-color="#e91e63"/><stop offset="1" stop-color="#03a9f4"/></linearGradient>
+                <linearGradient id="wash" x2="0" y2="1"><stop stop-color="#03a9f4" stop-opacity=".29"/><stop offset="1" stop-color="#03a9f4" stop-opacity=".03"/></linearGradient>
+              </defs>
+              <path d="M48 23V159H462" stroke="#9ca3af" fill="none"/>
+              <text x="39" y="27" text-anchor="end">More</text>
+              <text x="39" y="161" text-anchor="end">Less</text>
+              <rect x="422.57" y="16" width="19.72" height="143" fill="#f2e7fa"/>
+              <path d="M419 31H382" stroke="#8442a5" stroke-dasharray="3 3"/>
+              <text x="377" y="35" text-anchor="end" class="change">2019–20 change point</text>
+              <path id="area" fill="url(#wash)"/>
+              <path id="line" stroke="url(#era)" fill="none" stroke-width="2.7" stroke-linejoin="round"/>
+              <g id="dots"></g>
+              <path id="cursor" stroke="#5d2c81" stroke-width="1.3" stroke-dasharray="3 3"/>
+              <circle id="point" fill="white" r="6" stroke="#64258f" stroke-width="3"/>
+            </svg>
+            <p id="insight" aria-live="off"></p>
+          </section>
+
+          <section class="card compare">
+            <h3>Which words stayed close?</h3>
+            <p class="note">Compare the ten nearest terms in two years.</p>
+            <div class="legend">
+              <label for="base">From <select id="base" aria-label="Comparison year"></select></label>
+              <span class="both">Shared</span>
+              <span class="later">To <strong id="to">2020</strong></span>
+            </div>
+            <div class="words">
+              <div id="before" class="earlier" role="group"></div>
+              <div id="shared" class="both" role="group" aria-label="Shared terms"></div>
+              <div id="after" class="later" role="group"></div>
+            </div>
+            <p id="overlap" class="note" role="status"></p>
+          </section>
+        </div>
+      </div>
+      <p class="fine">Adapted from <a href="assets/word-lapse-figure.png">Figure 5</a> of Nicholson et al. (2023),
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        <a href="assets/pandemic.tsv" download>Download the rankings</a> ·
+        <a href="#methods">Data and methods</a>
       </p>
-      <p>
-        The source code is still available at
-        <a href="https://github.com/greenelab/word-lapse">github.com/greenelab/word-lapse</a>.
-      </p>
-      <p>
-        If you have other questions, feel free to reach out on GitHub to
-        <a href="https://github.com/danich1">@danich1</a> (original author) or
-        <a href="https://github.com/falquaddoomi">@falquaddoomi</a> (maintainer).
-      </p>
-    </main>
-  </body>
+    </section>
+
+    <noscript>
+      <section class="card">
+        <h3>“Pandemic” in the research literature</h3>
+        <p>In 2019 the closest term was “epidemic.” In 2020 “crisis” moved to first place and “lockdown” entered the top five. Usage rose sharply and reached its peak in 2021.</p>
+        <a href="assets/word-lapse-figure.png"><img src="assets/word-lapse-figure.png" alt="Word Lapse trajectory, usage frequency and comparison of associated terms"></a>
+        <p>Figure 5, Nicholson et al. (2023), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="assets/pandemic.tsv">Download the yearly rankings</a>.</p>
+      </section>
+    </noscript>
+
+    <div class="resources">
+      <section>
+        <p class="kicker">About the study</p>
+        <h3><a href="https://doi.org/10.1186/s13040-023-00332-2">Changing word meanings in biomedical literature reveal pandemics and new technologies</a></h3>
+        <p>David N. Nicholson, Faisal Alquaddoomi, Vincent Rubinetti &amp; Casey S. Greene · <i>BioData Mining</i> · 2023</p>
+        <p>The original app let readers look up words and biomedical identifiers across journal articles and preprints. The authors trained a separate word model for each year.</p>
+        <a href="assets/word-lapse-figure.png">See the original visualization →</a>
+      </section>
+      <section id="setup">
+        <p class="kicker">Run it locally</p>
+        <h3>Replay this example</h3>
+        <p>Download the <a href="https://github.com/greenelab/word-lapse/archive/refs/heads/gh-pages.zip">archive files</a>, unzip them and open <code>index.html</code>. Or serve the extracted folder on your computer.</p>
+        <pre><code>python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
+        <p>Visit <code>http://127.0.0.1:8000/</code>. For new searches, the <a href="https://github.com/greenelab/word-lapse/tree/main">full application</a> also needs the model files, API, Redis and workers.</p>
+        <a href="#restore">Restore the original application →</a>
+      </section>
+    </div>
+    <div class="supplement">
+      <details id="methods">
+        <summary>Data and methods</summary>
+        <p>Each point in this replay comes from the authors’ saved “pandemic” example. The trajectory shows the first five entries from each year’s <a href="https://github.com/greenelab/biovectors/blob/1e3f49bdff86467dfe76816db3bdb78341ee2095/multi_model_revamp/output/figure_data_and_figures/neighbor_tables/pandemic_neighbors_2019-2020.tsv">ranked neighbor table</a>. The comparison uses all ten entries available per year. The original service compared 25. Shared terms match on their original identifiers. The display abbreviates some labels and expands MeSH C000657245 to COVID-19.</p>
+        <p>The line follows the 22 point heights in the <a href="assets/frequency.svg">published frequency plot</a>. The scale shows less to more, without absolute counts. The shaded interval marks the 2019–2020 change in context identified in the <a href="https://doi.org/10.1186/s13040-023-00332-2">paper</a>.</p>
+        <p>Charts adapted from <a href="https://github.com/greenelab/word_lapse_manuscript/tree/96d2b98fd59ebcef7499a0a8f0826617389588ce/content/images">Nicholson et al., Figure 5</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The rankings, figure, original project and fonts retain their respective licenses.</p>
+        <p><a href="assets/biovectors-license.txt">Rankings</a> · <a href="assets/word-lapse-license.txt">Word Lapse</a> · <a href="assets/righteous-license.txt">Righteous</a> · <a href="assets/quicksand-license.txt">Quicksand</a></p>
+      </details>
+      <details id="restore">
+        <summary>Restore the original application</summary>
+        <p>These instructions are for a private research environment. The old stack has retired dependencies. Review the code, images and data sources before running it. The replay above needs none of these services.</p>
+        <ol>
+          <li>Install Git LFS and check out the <a href="https://github.com/greenelab/word-lapse/tree/17f6bbfcf71c45928db9d125f6919a9530ebb48e">reference source</a>. The <a href="https://github.com/greenelab/word-lapse/blob/main/SUBMODULES.md">model submodule</a> needs tens of gigabytes plus Git LFS storage. Confirm access and available disk space first.</li>
+        </ol>
+        <pre><code>git clone https://github.com/greenelab/word-lapse.git
+cd word-lapse
+git checkout --detach 17f6bbfcf71c45928db9d125f6919a9530ebb48e
+git lfs install --local
+git submodule update --init server/data
+git -C server/data lfs pull
+git -C server/data lfs fsck</code></pre>
+        <ol start="2">
+          <li>Verify the model provenance and the <a href="https://github.com/greenelab/word-lapse-models/tree/bf9ce2b9cd8e3c318344e4b16ea381635afab1cd">pinned revision</a> independently. Stop if the model objects are missing or untrusted. Preserve a separate copy. The API loads serialized Python objects and can write local caches. Review the historical <a href="https://github.com/greenelab/word-lapse/blob/main/server/Dockerfile">Dockerfile</a> and dependencies, then build and start a local API with one Redis queue worker.</li>
+        </ol>
+        <pre><code>cd server
+docker build --platform linux/amd64 -t word-lapse-local .
+docker run --rm --platform linux/amd64 -p 127.0.0.1:8080:80 \
+  -v "$PWD/data:/app/data" -e UPDATE_DATA=0 -e USE_HTTPS=0 \
+  -e USE_INLINE_REDIS=1 -e USE_INLINE_RQ=1 -e RQ_CONCURRENCY=1 \
+  -e WARM_CACHE=0 -e WEB_CONCURRENCY=1 word-lapse-local</code></pre>
+        <ol start="3">
+          <li>Check <code>http://127.0.0.1:8080/</code> and <code>/ping</code> locally. In a second terminal, open <code>app/src/api.js</code> and change the API base to <code>http://127.0.0.1:8080</code>. In <code>app/</code>, use a compatible Node environment and Yarn Classic.</li>
+        </ol>
+        <pre><code>yarn install --frozen-lockfile
+HOST=127.0.0.1 BROWSER=none yarn start</code></pre>
+        <p>Open <code>http://localhost:3000/</code> and test the word “pandemic” in PMC Full Text. Keep Redis private. Model availability, historical builds and end-to-end results have not been verified for this guide.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>A project of the <a href="https://greenelab.com/">Greene Lab</a></span>
+    <span>Original author <a href="https://github.com/danich1">@danich1</a> · Maintainer <a href="https://github.com/falquaddoomi">@falquaddoomi</a></span>
+  </footer>
+</body>
 </html>
